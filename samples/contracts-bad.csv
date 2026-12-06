@@ -1,0 +1,12 @@
+root,rule,contract_month,expiry_date,instrument_id
+XES,third-friday-index,2022-12,2022-12-16,5001
+XES,third-friday-index,2023-03,2023-03-16,5002
+XES,third-friday-index,2023-06,2023-06-16,5003
+XES,third-friday-index,2023-09,2023-09-15,5004
+XES,third-friday-index,2026-12,2026-12-18,5005
+XES,third-friday-index,2027-03,2027-03-19,5006
+XES,third-friday-index,2027-06,2027-06-18,5007
+XES,third-friday-index,2027-09,2027-09-17,5008
+XBR,second-month-last-bday,2027-02,2026-12-31,6001
+XBR,second-month-last-bday,2027-03,2027-01-29,6002
+XBR,second-month-last-bday,2027-05,2027-03-31,6003

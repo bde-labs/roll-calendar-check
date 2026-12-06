@@ -1,0 +1,9 @@
+MAX_BYTES = 1000000
+USAGE = "error: expected --contracts FILE --holidays FILE [--mapping FILE] [--bars FILE] (--bars needs --mapping)"
+CONTRACT_COLUMNS = ("root", "rule", "contract_month", "expiry_date", "instrument_id")
+HOLIDAY_COLUMNS = ("calendar", "date")
+BAR_COLUMNS = ("date", "symbol", "instrument_id", "open", "high", "low", "close")
+RULES = ("third-friday-index", "second-month-last-bday")
+CALENDARS = ("index", "energy")
+CALENDAR_OF_RULE = {"third-friday-index": "index", "second-month-last-bday": "energy"}
+ID_ORDER = ("expiry-index", "expiry-energy", "mapping-intervals", "roll-boundary")
