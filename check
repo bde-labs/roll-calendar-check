@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+expect() {
+  want=$1
+  shift
+  python3 -B -m roll_calendar_check "$@" >/dev/null 2>&1
+  code=$?
+  [ "$code" -eq "$want" ] || { echo "expected exit $want for: $*, got $code"; fail=1; }
+}
+expect 0 --contracts samples/contracts.csv --holidays samples/holidays.csv
+expect 0 --contracts samples/contracts.csv --holidays samples/holidays.csv --mapping samples/mapping.json --bars samples/bars.csv
+expect 1 --contracts samples/contracts-bad.csv --holidays samples/holidays.csv
+expect 1 --contracts samples/contracts.csv --holidays samples/holidays.csv --mapping samples/mapping-bad.json --bars samples/bars-bad.csv
+expect 2 --contracts samples/contracts-malformed.csv --holidays samples/holidays.csv
+expect 2 --contracts samples/missing.csv --holidays samples/holidays.csv
+expect 2 --bogus
+expect 2
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fail=1; fi
+exit $fail
